@@ -36,9 +36,9 @@ import "./styles.css";
 import { isSupabaseConfigured, supabase } from "./supabaseClient";
 
 const BRAND_NAME = "Fitwith X";
-const STORAGE_KEY = "satyam-fitness-live-records";
-const PREF_KEY = "satyam-fitness-preferences";
-const PROFILE_KEY = "satyam-fitness-profile";
+const STORAGE_KEY = "Fitness-live-records";
+const PREF_KEY = "Fitness-preferences";
+const PROFILE_KEY = "Fitness-profile";
 
 const emptyProfile = {
   name: "",
@@ -265,11 +265,11 @@ function AuthScreen({ onAuthenticated }) {
           )}
           <label className="setup-field">
             <span>Email id</span>
-            <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@example.com" required />
+            <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="E-mail" required />
           </label>
           <label className="setup-field">
             <span>Password</span>
-            <input type="password" minLength="6" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Minimum 6 characters" required />
+            <input type="password" minLength="6" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Password" required />
           </label>
           {status && <p className="auth-status">{status}</p>}
         </div>
@@ -330,7 +330,7 @@ function ProfileSetup({ initialProfile, onSave }) {
           </label>
           <label className="setup-field">
             <span>What is your email?</span>
-            <input type="email" value={profile.email} onChange={updateProfile("email")} placeholder="name@example.com" required />
+            <input type="email" value={profile.email} onChange={updateProfile("email")} placeholder="E-mail" required />
           </label>
           <label className="setup-field">
             <span>What is your phone number?</span>
