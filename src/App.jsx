@@ -33,6 +33,8 @@ import ReelsExploreView from "./components/views/ReelsExploreView";
 import HistoryView from "./components/views/HistoryView";
 import SubscriptionView from "./components/views/SubscriptionView";
 import SettingsView from "./components/views/SettingsView";
+import GymArenaView from "./components/views/GymArenaView";
+import { ARENA_XP_KEY } from "./constants/arenaData";
 
 const emptyDailyEntry = {
   date: new Date().toISOString().slice(0, 10),
@@ -53,13 +55,34 @@ const emptyDailyEntry = {
 };
 
 export default function App() {
-  const [prefs, setPrefs] = useState(() => loadJson(PREF_KEY, { welcomed: false }));
+  const urlParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+  const forceScreen = urlParams?.get("screen");
+  const forceTab = urlParams?.get("tab");
+
+  const [prefs, setPrefs] = useState(() => {
+    if (forceScreen === "welcome") return { welcomed: false };
+    if (forceScreen || forceTab) return { welcomed: true };
+    return loadJson(PREF_KEY, { welcomed: false });
+  });
   const [profile, setProfile] = useState(() => loadJson(PROFILE_KEY, defaultProfile));
-  const [editingProfile, setEditingProfile] = useState(false);
-  const [session, setSession] = useState(null);
-  const [authLoading, setAuthLoading] = useState(true);
+  const [editingProfile, setEditingProfile] = useState(() => forceScreen === "profile");
+  const [session, setSession] = useState(() => {
+    if (forceScreen === "auth") return null;
+    if (forceTab || forceScreen === "app" || forceScreen === "profile") {
+      return {
+        user: {
+          email: "alex.shred@fitwithx.com",
+          user_metadata: { full_name: "Alex Rivera" },
+        },
+      };
+    }
+    return loadJson("fitwith_x_session", null);
+  });
+  const [authLoading, setAuthLoading] = useState(() => (forceTab || forceScreen ? false : true));
   const [records, setRecords] = useState(() => loadJson(STORAGE_KEY, []));
-  const [tab, setTab] = useState("home");
+  const [tab, setTab] = useState(() => forceTab || "home");
+  const [arenaXp, setArenaXp] = useState(() => loadJson(ARENA_XP_KEY, 420));
+  const [floorToast, setFloorToast] = useState("");
   const [todayEntry, setTodayEntry] = useState(() => {
     const saved = loadJson(STORAGE_KEY, []);
     return (
@@ -76,6 +99,10 @@ export default function App() {
 
   // Auth initialization
   useEffect(() => {
+    if (forceTab || forceScreen) {
+      setAuthLoading(false);
+      return undefined;
+    }
     if (!isSupabaseConfigured) {
       setAuthLoading(false);
       return undefined;
@@ -96,6 +123,16 @@ export default function App() {
     return () => subscription?.subscription?.unsubscribe();
   }, []);
 
+  function grantXp(amount, message) {
+    const next = Number(arenaXp || 0) + amount;
+    setArenaXp(next);
+    saveJson(ARENA_XP_KEY, next);
+    if (message) {
+      setFloorToast(message);
+      window.setTimeout(() => setFloorToast(""), 2800);
+    }
+  }
+
   function saveEntry() {
     const next = [
       todayEntry,
@@ -104,6 +141,7 @@ export default function App() {
 
     setRecords(next);
     saveJson(STORAGE_KEY, next);
+    grantXp(35, "+35 XP · Session locked into the arena");
     setTab("home");
   }
 
@@ -225,6 +263,19 @@ export default function App() {
                 setTab={setTab}
                 profile={profile}
                 onUpdateProfile={updateProfile}
+                xp={arenaXp}
+              />
+            )}
+
+            {tab === "arena" && (
+              <GymArenaView
+                profile={profile}
+                setTab={setTab}
+                xp={arenaXp}
+                onBookClass={(cls) =>
+                  grantXp(20, `+20 XP · ${cls.name} locked at ${cls.time}`)
+                }
+                onClaimAd={(ad) => grantXp(12, `+12 XP · ${ad.brand} drop claimed`)}
               />
             )}
 
@@ -289,6 +340,8 @@ export default function App() {
 
         {/* Mobile Bottom Navigation (Visible on Mobile < 992px) */}
         <BottomNav activeTab={tab} setTab={setTab} />
+
+        {floorToast && <div className="floor-toast">{floorToast}</div>}
       </div>
     </LenisProvider>
   );

@@ -38,6 +38,9 @@ import FitnessReelsFeed from "../common/FitnessReelsFeed";
 import LiveSessionTimer from "../common/LiveSessionTimer";
 import StatCard from "../common/StatCard";
 import PromoCarousel from "../carousel/PromoCarousel";
+import GymScene3D from "../scene/GymScene3D";
+import AdBillboard from "../common/AdBillboard";
+import XpHud from "../common/XpHud";
 
 export default function DashboardView({
   records,
@@ -46,6 +49,7 @@ export default function DashboardView({
   setTab,
   profile,
   onUpdateProfile,
+  xp = 420,
 }) {
   const targets = getEffectiveTargets(profile);
   const latest = records[0] || todayEntry;
@@ -81,6 +85,26 @@ export default function DashboardView({
 
   return (
     <div className="dashboard-view-content">
+      <section className="dash-3d-strip glass-card-3d">
+        <div className="dash-3d-copy">
+          <span className="eyebrow">Live gym model</span>
+          <h2>
+            The floor is live, {profile?.name?.split(" ")[0] || "Athlete"}
+          </h2>
+          <p>
+            Orbit the neon rack, book tonight’s class, and climb the PR wall —
+            built for people who actually live in the gym.
+          </p>
+          <div className="dash-3d-actions">
+            <button className="primary-action" onClick={() => setTab("arena")}>
+              <Dumbbell size={16} /> Enter 3D Arena
+            </button>
+            <XpHud xp={xp} />
+          </div>
+        </div>
+        <GymScene3D mode="compact" />
+      </section>
+
       {/* 1. Advertising / Promo Video & Image Carousel */}
       <PromoCarousel />
 
@@ -173,6 +197,8 @@ export default function DashboardView({
           progress={(numberValue(latest.workoutMinutes) / targets.workoutMinutes) * 100}
         />
       </section>
+
+      <AdBillboard compact onCta={(ad) => setTab(ad.id === "ad-pass" ? "subscribe" : "arena")} />
 
       {/* 4. Motivational Athlete Reels Section */}
       <FitnessReelsFeed compact />

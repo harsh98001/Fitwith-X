@@ -11,7 +11,9 @@ import {
   Zap,
 } from "lucide-react";
 import { BRAND_NAME } from "../../constants/fitnessData";
+import { CINEMA_VIDEOS } from "../../constants/arenaData";
 import { isSupabaseConfigured, supabase } from "../../supabaseClient";
+import CinematicVideo from "../common/CinematicVideo";
 
 export default function AuthScreen({ onAuthenticated }) {
   const [mode, setMode] = useState("login"); // 'login' | 'signup'
@@ -86,6 +88,11 @@ export default function AuthScreen({ onAuthenticated }) {
 
   return (
     <div className="cult-auth-screen-overlay">
+      <CinematicVideo
+        src={CINEMA_VIDEOS.auth}
+        poster={CINEMA_VIDEOS.authPoster}
+        className="auth-cinema-bg"
+      />
       {/* Blurred Background Fitness Website Mock (Image 5) */}
       <div className="cult-auth-bg-mock">
         <div className="mock-site-navbar">

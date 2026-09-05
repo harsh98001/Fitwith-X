@@ -8,7 +8,7 @@ export const PROMO_CAMPAIGNS = [
     tag: "High Intensity Shred",
     ctaText: "Join Challenge",
     secondaryCta: "Watch Teaser",
-    videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-athlete-working-out-with-battle-ropes-40292-large.mp4",
+    videoUrl: "https://videos.pexels.com/video-files/5319759/5319759-hd_1920_1080_25fps.mp4",
     posterImage: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=80",
     stats: [
       { label: "Athletes Joined", value: "14,820+" },
@@ -31,7 +31,7 @@ export const PROMO_CAMPAIGNS = [
     tag: "Smart Nutrition",
     ctaText: "Generate My Meal Plan",
     secondaryCta: "Explore Recipes",
-    videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-young-man-exercising-in-a-gym-40293-large.mp4",
+    videoUrl: "https://videos.pexels.com/video-files/4753986/4753986-hd_1920_1080_25fps.mp4",
     posterImage: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=80",
     stats: [
       { label: "Recipes Tailored", value: "500+" },
@@ -54,7 +54,7 @@ export const PROMO_CAMPAIGNS = [
     tag: "Hypertrophy Blueprint",
     ctaText: "Unlock Blueprint",
     secondaryCta: "Preview Routine",
-    videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-woman-doing-bicep-curls-with-dumbbells-41584-large.mp4",
+    videoUrl: "https://videos.pexels.com/video-files/4167440/4167440-hd_1920_1080_24fps.mp4",
     posterImage: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&q=80",
     stats: [
       { label: "Workout Splits", value: "5 Presets" },
@@ -77,7 +77,7 @@ export const PROMO_CAMPAIGNS = [
     tag: "Exclusive Member Deal",
     ctaText: "Claim 25% Off",
     secondaryCta: "View Lab Reports",
-    videoUrl: "https://assets.mixkit.co/videos/preview/mixkit-boxer-hitting-a-punching-bag-40294-large.mp4",
+    videoUrl: "https://videos.pexels.com/video-files/2795750/2795750-hd_1920_1080_25fps.mp4",
     posterImage: "https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=1200&q=80",
     stats: [
       { label: "Discount Code", value: "FITX25" },
@@ -89,6 +89,29 @@ export const PROMO_CAMPAIGNS = [
       "Heavy duty 7mm neoprene knee sleeves & lifting belts",
       "Rapid shipping with real-time package dispatch tracking",
       "Satisfaction guarantee: 30-day effortless returns",
+    ],
+  },
+  {
+    id: "promo-arena-3d",
+    badge: "🌀 LIVE 3D MODEL",
+    badgeColor: "#00f0ff",
+    title: "NEON GYM ARENA IS OPEN",
+    subtitle: "Walk a working WebGL gym floor — stations, class radar, PR wall, and cinematic training films.",
+    tag: "Hackathon Arena",
+    ctaText: "Enter 3D Arena",
+    secondaryCta: "Watch Floor Film",
+    videoUrl: "https://videos.pexels.com/video-files/4057338/4057338-hd_1920_1080_25fps.mp4",
+    posterImage: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80",
+    stats: [
+      { label: "Stations Lit", value: "6 Zones" },
+      { label: "Floor Model", value: "Realtime" },
+      { label: "Classes Tonight", value: "5 Live" },
+    ],
+    features: [
+      "Pointer-reactive 3D racks, plates, and neon rings",
+      "Book live classes and climb athlete XP ranks",
+      "Cinematic video wall unique to each station",
+      "Partner drops for creatine, lifts shoes, and Titan Pass",
     ],
   },
 ];

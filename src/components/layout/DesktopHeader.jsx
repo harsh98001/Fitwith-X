@@ -32,6 +32,7 @@ export default function DesktopHeader({
 }) {
   const navItems = [
     { id: "home", label: "FITNESS", icon: Home },
+    { id: "arena", label: "3D ARENA", icon: Dumbbell },
     { id: "meals", label: "MEAL CORNER", icon: Utensils },
     { id: "plan", label: "WORKOUTS", icon: Target },
     { id: "reels", label: "REELS", icon: Tv },

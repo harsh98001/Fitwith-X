@@ -1,8 +1,7 @@
 import React from "react";
 import {
   BarChart3,
-  Crown,
-  History,
+  Box,
   Home,
   Settings,
   Target,
@@ -13,11 +12,11 @@ import {
 export default function BottomNav({ activeTab, setTab }) {
   const tabs = [
     { id: "home", label: "Home", icon: Home },
-    { id: "meals", label: "Meals", icon: Utensils },
+    { id: "arena", label: "Arena", icon: Box },
     { id: "plan", label: "Plan", icon: Target },
     { id: "reels", label: "Reels", icon: Tv },
+    { id: "meals", label: "Meals", icon: Utensils },
     { id: "tracking", label: "Track", icon: BarChart3 },
-    { id: "subscribe", label: "Pass", icon: Crown },
     { id: "settings", label: "Profile", icon: Settings },
   ];
 
