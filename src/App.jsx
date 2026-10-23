@@ -97,6 +97,18 @@ export default function App() {
 
   const streak = useMemo(() => getStreak(sortedRecords), [sortedRecords]);
 
+  // Theme Management (Light & Dark)
+  const [theme, setTheme] = useState(() => loadJson("fitwith_x_theme", "dark"));
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    saveJson("fitwith_x_theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((curr) => (curr === "dark" ? "light" : "dark"));
+  };
+
   // Auth initialization
   useEffect(() => {
     if (forceTab || forceScreen) {
@@ -180,7 +192,7 @@ export default function App() {
     return (
       <LenisProvider>
         <LenisScrollbar />
-        <WelcomeScreen onContinue={continueApp} />
+        <WelcomeScreen onContinue={continueApp} theme={theme} toggleTheme={toggleTheme} />
       </LenisProvider>
     );
   }
@@ -205,7 +217,7 @@ export default function App() {
     return (
       <LenisProvider>
         <LenisScrollbar />
-        <AuthScreen onAuthenticated={setSession} />
+        <AuthScreen onAuthenticated={setSession} theme={theme} toggleTheme={toggleTheme} />
       </LenisProvider>
     );
   }
@@ -221,6 +233,8 @@ export default function App() {
             email: profile.email || session.user?.email || "",
           }}
           onSave={saveProfile}
+          theme={theme}
+          toggleTheme={toggleTheme}
         />
       </LenisProvider>
     );
@@ -240,6 +254,8 @@ export default function App() {
           onUpdateProfile={updateProfile}
           streak={streak}
           onSignOut={signOut}
+          theme={theme}
+          toggleTheme={toggleTheme}
         />
 
         {/* Mobile Header (Visible on Mobile < 992px) */}
@@ -247,6 +263,8 @@ export default function App() {
           profile={profile}
           onUpdateProfile={updateProfile}
           streak={streak}
+          theme={theme}
+          toggleTheme={toggleTheme}
         />
 
         {/* Kinetic Lenis Velocity Ticker */}

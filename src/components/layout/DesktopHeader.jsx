@@ -17,6 +17,8 @@ import {
   User,
   Utensils,
   Zap,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { BRAND_NAME } from "../../constants/fitnessData";
 import { formatShortDate, getInitials } from "../../utils/formatters";
@@ -29,14 +31,16 @@ export default function DesktopHeader({
   onUpdateProfile,
   streak = 0,
   onSignOut,
+  theme = "dark",
+  toggleTheme,
 }) {
   const navItems = [
-    { id: "home", label: "FITNESS", icon: Home },
-    { id: "arena", label: "3D ARENA", icon: Dumbbell },
-    { id: "meals", label: "MEAL CORNER", icon: Utensils },
-    { id: "plan", label: "WORKOUTS", icon: Target },
+    { id: "home", label: "DASHBOARD", icon: Home },
+    { id: "arena", label: "3D STUDIO", icon: Dumbbell },
+    { id: "meals", label: "NUTRITION", icon: Utensils },
+    { id: "plan", label: "TRAINING", icon: Target },
     { id: "reels", label: "REELS", icon: Tv },
-    { id: "tracking", label: "TRACKER", icon: BarChart3 },
+    { id: "tracking", label: "TELEMETRY", icon: BarChart3 },
     { id: "history", label: "ANALYTICS", icon: History },
   ];
 
@@ -90,13 +94,24 @@ export default function DesktopHeader({
             <span>{streak}d</span>
           </div>
 
-          {/* Membership CTA Button (Like Cult.fit GET APP) */}
+          {/* Theme Toggle (Light / Dark) */}
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            title={theme === "dark" ? "Switch to Light Studio Theme" : "Switch to Dark Obsidian Theme"}
+            aria-label="Toggle visual theme"
+          >
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
+
+          {/* Membership CTA Button */}
           <button
             className={`cult-pass-btn ${activeTab === "subscribe" ? "active" : ""}`}
             onClick={() => setTab("subscribe")}
           >
             <Crown size={13} />
-            <span>GET PASS</span>
+            <span>MEMBERSHIP</span>
           </button>
 
           {/* User Profile Avatar */}

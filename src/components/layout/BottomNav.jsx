@@ -11,12 +11,12 @@ import {
 
 export default function BottomNav({ activeTab, setTab }) {
   const tabs = [
-    { id: "home", label: "Home", icon: Home },
-    { id: "arena", label: "Arena", icon: Box },
-    { id: "plan", label: "Plan", icon: Target },
+    { id: "home", label: "Studio", icon: Home },
+    { id: "arena", label: "3D Floor", icon: Box },
+    { id: "plan", label: "Training", icon: Target },
     { id: "reels", label: "Reels", icon: Tv },
-    { id: "meals", label: "Meals", icon: Utensils },
-    { id: "tracking", label: "Track", icon: BarChart3 },
+    { id: "meals", label: "Nutrition", icon: Utensils },
+    { id: "tracking", label: "Telemetry", icon: BarChart3 },
     { id: "settings", label: "Profile", icon: Settings },
   ];
 

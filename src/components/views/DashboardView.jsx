@@ -87,17 +87,16 @@ export default function DashboardView({
     <div className="dashboard-view-content">
       <section className="dash-3d-strip glass-card-3d">
         <div className="dash-3d-copy">
-          <span className="eyebrow">Live gym model</span>
+          <span className="eyebrow">Spatial 3D Studio</span>
           <h2>
-            The floor is live, {profile?.name?.split(" ")[0] || "Athlete"}
+            Active Performance Studio · {profile?.name?.split(" ")[0] || "Athlete"}
           </h2>
           <p>
-            Orbit the neon rack, book tonight’s class, and climb the PR wall —
-            built for people who actually live in the gym.
+            Real-time spatial apparatus telemetry, dynamic load vectors, and automated performance logging.
           </p>
           <div className="dash-3d-actions">
             <button className="primary-action" onClick={() => setTab("arena")}>
-              <Dumbbell size={16} /> Enter 3D Arena
+              <Dumbbell size={16} /> Launch 3D Studio
             </button>
             <XpHud xp={xp} />
           </div>
@@ -133,15 +132,15 @@ export default function DashboardView({
           <div className="hero-banner-actions">
             <button className="primary-action hero-log-btn" onClick={() => setTab("tracking")}>
               <Plus size={18} />
-              <span>Log Today's Progress</span>
+              <span>Log Biometrics & Volume</span>
             </button>
             <button className="secondary-action hero-view-btn" onClick={() => setTab("plan")}>
-              <span>View Full Routine</span>
+              <span>View Training Split</span>
               <ChevronRight size={16} />
             </button>
             <button className="secondary-action hero-view-btn" onClick={() => setTab("meals")}>
               <Utensils size={16} />
-              <span>Meals & Juice Bar</span>
+              <span>Nutrition Protocol</span>
             </button>
           </div>
         </div>

@@ -14,14 +14,14 @@ export default function XpHud({ xp = 0 }) {
         <Trophy size={16} />
       </div>
       <div className="xp-hud-meta">
-        <span className="eyebrow">Athlete Rank</span>
+        <span className="eyebrow">Performance Tier</span>
         <strong>
-          {rank.title} · {xp} XP
+          {rank.title} · {xp} PTS
         </strong>
         <div className="xp-hud-track">
           <div className="xp-hud-fill" style={{ width: `${pct}%` }} />
         </div>
-        <small>{rank.next - xp} XP to next rank</small>
+        <small>{rank.next - xp} PTS to next tier advancement</small>
       </div>
     </div>
   );

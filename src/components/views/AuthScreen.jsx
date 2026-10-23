@@ -7,6 +7,8 @@ import {
   KeyRound,
   Lock,
   Mail,
+  Moon,
+  Sun,
   User,
   Zap,
 } from "lucide-react";
@@ -15,7 +17,7 @@ import { CINEMA_VIDEOS } from "../../constants/arenaData";
 import { isSupabaseConfigured, supabase } from "../../supabaseClient";
 import CinematicVideo from "../common/CinematicVideo";
 
-export default function AuthScreen({ onAuthenticated }) {
+export default function AuthScreen({ onAuthenticated, theme = "dark", toggleTheme }) {
   const [mode, setMode] = useState("login"); // 'login' | 'signup'
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -93,21 +95,35 @@ export default function AuthScreen({ onAuthenticated }) {
         poster={CINEMA_VIDEOS.authPoster}
         className="auth-cinema-bg"
       />
-      {/* Blurred Background Fitness Website Mock (Image 5) */}
+
+      {/* Floating Theme Switcher */}
+      <div className="welcome-theme-toggle-dock">
+        <button
+          type="button"
+          className="theme-toggle-btn"
+          onClick={toggleTheme}
+          title={theme === "dark" ? "Switch to Light Studio Theme" : "Switch to Dark Obsidian Theme"}
+          aria-label="Toggle theme"
+        >
+          {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+      </div>
+
+      {/* Blurred Background Fitness Website Mock */}
       <div className="cult-auth-bg-mock">
         <div className="mock-site-navbar">
           <div className="mock-brand">
-            <span className="mock-star">✱</span> fitwith.x
+            <span className="mock-star">◈</span> fitwith.x
           </div>
           <div className="mock-nav-items">
-            <span>FITNESS</span>
-            <span>MEAL CORNER</span>
-            <span>WORKOUTS</span>
+            <span>DASHBOARD</span>
+            <span>NUTRITION</span>
+            <span>TRAINING</span>
             <span>REELS</span>
-            <span>TRACKER</span>
+            <span>TELEMETRY</span>
             <span>ANALYTICS</span>
           </div>
-          <div className="mock-get-pass">GET PASS</div>
+          <div className="mock-get-pass">MEMBERSHIP</div>
         </div>
         <div className="mock-hero-layer" />
       </div>
@@ -132,7 +148,7 @@ export default function AuthScreen({ onAuthenticated }) {
             fitwith<span className="logo-dot">.</span>x
           </h2>
           <span className="cult-supabase-badge">
-            {isSupabaseConfigured ? "⚡ Supabase Live Auth Connected" : "⚠️ Supabase Keys Required"}
+            {isSupabaseConfigured ? "Enterprise Supabase Auth Active" : "Demo Guest Mode Enabled"}
           </span>
         </div>
 

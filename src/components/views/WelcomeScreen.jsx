@@ -1,11 +1,17 @@
 import React from "react";
 import {
+  Activity,
   ArrowRight,
   Box,
+  Compass,
+  Cpu,
   Dumbbell,
+  Layers,
+  Moon,
   Play,
   ShieldCheck,
   Sparkles,
+  Sun,
   Target,
   Zap,
 } from "lucide-react";
@@ -14,7 +20,7 @@ import { CINEMA_VIDEOS } from "../../constants/arenaData";
 import GymScene3D from "../scene/GymScene3D";
 import CinematicVideo from "../common/CinematicVideo";
 
-export default function WelcomeScreen({ onContinue }) {
+export default function WelcomeScreen({ onContinue, theme = "dark", toggleTheme }) {
   return (
     <main className="welcome-screen-root welcome-cinematic">
       <CinematicVideo
@@ -23,69 +29,81 @@ export default function WelcomeScreen({ onContinue }) {
       />
       <div className="welcome-backdrop-glow" />
 
+      {/* Floating Theme Switcher */}
+      <div className="welcome-theme-toggle-dock">
+        <button
+          type="button"
+          className="theme-toggle-btn"
+          onClick={toggleTheme}
+          title={theme === "dark" ? "Switch to Light Studio Theme" : "Switch to Dark Obsidian Theme"}
+          aria-label="Toggle theme"
+        >
+          {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
+      </div>
+
       <div className="welcome-cinematic-grid">
         <div className="welcome-container glass-card glass-card-3d">
           <div className="welcome-pill-row">
             <div className="client-pill">
               <Sparkles size={14} />
-              Live 3D gym model · Hackathon build
+              Precision Athletic System · Enterprise Suite
             </div>
-            <span className="welcome-version-badge">ARENA 3.0</span>
+            <span className="welcome-version-badge">PRO v3.0</span>
           </div>
 
           <div className="welcome-hero-content">
             <div className="welcome-brand-mark">
-              <Dumbbell size={32} />
+              <Dumbbell size={28} />
             </div>
-            <p className="eyebrow">For gym lovers & daily gymmers</p>
+            <p className="eyebrow">High Performance Athletics & Telemetry</p>
             <h1 className="welcome-main-title">
-              STEP INTO A WORKING{" "}
-              <span className="text-highlight">{BRAND_NAME}</span> ARENA
+              INTELLIGENT ATHLETIC CONDITIONING{" "}
+              <span className="text-highlight">{BRAND_NAME}</span>
             </h1>
             <p className="welcome-description">
-              Neon 3D floor, cinematic training films, live class radar, PR wall,
-              and a 24/7 copilot — built to feel like the gym is already running
-              in your pocket.
+              Engineered for athletes demanding absolute precision — spatial 3D studio telemetry,
+              real-time biomechanical logging, metabolic nutrition engine, and an automated athletic copilot.
             </p>
 
             <div className="welcome-perks-grid">
               <div className="welcome-perk-card glass-card-3d">
-                <Box size={20} color="#00f0ff" />
+                <Box size={20} color="var(--volt)" />
                 <div>
-                  <strong>Interactive 3D Floor</strong>
-                  <span>Orbit plates, racks, and combat lighting in real time</span>
+                  <strong>Biomechanical 3D Studio</strong>
+                  <span>Interactive spatial visualization of calibrated equipment & loads</span>
                 </div>
               </div>
               <div className="welcome-perk-card glass-card-3d">
-                <Play size={20} color="#ff2a5f" />
+                <Activity size={20} color="var(--track-red)" />
                 <div>
-                  <strong>Unique Floor Films</strong>
-                  <span>HD gym, boxing, and recovery loops on every surface</span>
+                  <strong>Biometric Telemetry Engine</strong>
+                  <span>Precision tracking of volume, cardiac zones, and daily readiness</span>
                 </div>
               </div>
               <div className="welcome-perk-card glass-card-3d">
-                <Zap size={20} color="#00ff66" />
+                <Layers size={20} color="var(--lime)" />
                 <div>
-                  <strong>XP + Live Classes</strong>
-                  <span>Book sessions, climb athlete rank, claim partner drops</span>
+                  <strong>Adaptive Nutrition Protocol</strong>
+                  <span>Macronutrient synthesis calibrated to athletic training splits</span>
                 </div>
               </div>
               <div className="welcome-perk-card glass-card-3d">
-                <Target size={20} color="#ffaa00" />
+                <Cpu size={20} color="var(--amber)" />
                 <div>
-                  <strong>Precision Training HUD</strong>
-                  <span>Macros, rings, reels, and form copilot still onboard</span>
+                  <strong>24/7 Athletic Copilot</strong>
+                  <span>Instant biomechanical cues, plateau mitigation, and recovery pacing</span>
                 </div>
               </div>
             </div>
           </div>
 
           <button className="primary-action welcome-cta-btn" onClick={onContinue}>
-            <span>Enter the Arena</span>
-            <ArrowRight size={22} />
+            <span>Launch Performance Studio</span>
+            <ArrowRight size={20} />
           </button>
           <p className="welcome-guest-hint">
-            <ShieldCheck size={14} /> Guest preview available after this screen
+            <ShieldCheck size={14} /> Instant guest preview available · Enterprise sync ready
           </p>
         </div>
 
@@ -93,7 +111,7 @@ export default function WelcomeScreen({ onContinue }) {
           <GymScene3D mode="hero" />
           <div className="welcome-3d-caption">
             <span className="eyebrow">Realtime WebGL</span>
-            <strong>Move your pointer — the floor follows.</strong>
+            <strong>Interactive apparatus floor & calibrated loading zones.</strong>
           </div>
         </aside>
       </div>

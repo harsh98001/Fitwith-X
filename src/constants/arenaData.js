@@ -212,9 +212,9 @@ export const VIDEO_WALL = [
 ];
 
 export function rankFromXp(xp) {
-  if (xp >= 2400) return { title: "Titan", next: 3000 };
-  if (xp >= 1400) return { title: "Elite", next: 2400 };
-  if (xp >= 700) return { title: "Pro", next: 1400 };
-  if (xp >= 250) return { title: "Contender", next: 700 };
-  return { title: "Rookie", next: 250 };
+  if (xp >= 2400) return { title: "Tier V Apex", next: 3000 };
+  if (xp >= 1400) return { title: "Tier IV Master", next: 2400 };
+  if (xp >= 700) return { title: "Tier III Specialist", next: 1400 };
+  if (xp >= 250) return { title: "Tier II Pro", next: 700 };
+  return { title: "Tier I Cadet", next: 250 };
 }

@@ -1,10 +1,10 @@
 import React from "react";
-import { BadgeCheck, Calendar, Dumbbell, Flame } from "lucide-react";
+import { BadgeCheck, Calendar, Dumbbell, Flame, Moon, Sun } from "lucide-react";
 import { BRAND_NAME } from "../../constants/fitnessData";
 import { formatShortDate, getInitials } from "../../utils/formatters";
 import UserPersonaSelector from "../common/UserPersonaSelector";
 
-export default function MobileHeader({ profile, onUpdateProfile, streak = 0 }) {
+export default function MobileHeader({ profile, onUpdateProfile, streak = 0, theme = "dark", toggleTheme }) {
   const initials = getInitials(profile.name);
 
   return (
@@ -19,7 +19,7 @@ export default function MobileHeader({ profile, onUpdateProfile, streak = 0 }) {
             </span>
           )}
           <div className="mobile-brand-text">
-            <span className="eyebrow">{BRAND_NAME}</span>
+            <span className="eyebrow">ELITE ATHLETICS</span>
             <div className="mobile-greeting-row">
               <h1 className="mobile-user-greeting">{profile.name || "Athlete"}</h1>
               {profile?.hasBlueTick && (
@@ -30,13 +30,17 @@ export default function MobileHeader({ profile, onUpdateProfile, streak = 0 }) {
         </div>
 
         <div className="mobile-header-meta">
+          <button
+            type="button"
+            className="theme-toggle-btn small"
+            onClick={toggleTheme}
+            aria-label="Toggle visual theme"
+          >
+            {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+          </button>
           <div className="mobile-streak-chip">
             <Flame size={14} color="var(--track-red)" />
             <span>{streak}d</span>
-          </div>
-          <div className="date-chip">
-            <Calendar size={12} />
-            <span>{formatShortDate(new Date().toISOString().slice(0, 10))}</span>
           </div>
         </div>
       </div>
